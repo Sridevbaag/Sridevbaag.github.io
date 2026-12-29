@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sridev Bag — Developer Portfolio</title>
-  <meta name="description" content="Sridev Bag — BCA Student, Full Stack Developer, Chrome Extension Builder. Portfolio showcasing projects, skills and experience." />
+  <meta name="description" content="Sridev Bag — BCA student and developer building web experiences, Android apps, Chrome extensions and AI-powered tools." />
+  <meta name="theme-color" content="#080b10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sridev Bag — Developer Portfolio" />
+  <meta property="og:description" content="Explore projects, skills and experience by Sridev Bag." />
+  <meta property="og:url" content="https://sridevbaag.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://sridevbaag.github.io/" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,6 +62,9 @@
     </nav>
 
     <div class="header-right">
+      <button id="quick-open" class="quick-open" aria-label="Open quick navigation" title="Quick navigation (Ctrl or Cmd + K)">
+        <i class="fas fa-terminal"></i><span>Quick jump</span><kbd>⌘ K</kbd>
+      </button>
       <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
         <i class="fas fa-moon"></i>
       </button>
@@ -75,6 +85,29 @@
       <li><a href="#projects"   class="mob-link">Projects</a></li>
       <li><a href="#contact"    class="mob-link">Contact</a></li>
     </ul>
+  </div>
+
+  <!-- Quick navigation palette -->
+  <div class="command-overlay" id="command-overlay" aria-hidden="true">
+    <div class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="command-title">
+      <div class="command-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="command-input" type="text" placeholder="Jump to a section or action..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <p class="command-label" id="command-title">QUICK NAVIGATION</p>
+      <div class="command-list" id="command-list">
+        <button class="command-item" data-target="#home"><i class="fas fa-house"></i><span>Home</span><small>01</small></button>
+        <button class="command-item" data-target="#about"><i class="fas fa-user"></i><span>About</span><small>02</small></button>
+        <button class="command-item" data-target="#experience"><i class="fas fa-briefcase"></i><span>Experience</span><small>03</small></button>
+        <button class="command-item" data-target="#skills"><i class="fas fa-code"></i><span>Skills</span><small>04</small></button>
+        <button class="command-item" data-target="#projects"><i class="fas fa-layer-group"></i><span>Projects</span><small>05</small></button>
+        <button class="command-item" data-target="#contact"><i class="fas fa-paper-plane"></i><span>Contact</span><small>06</small></button>
+        <button class="command-item" data-action="theme"><i class="fas fa-circle-half-stroke"></i><span>Toggle appearance</span><small>ACTION</small></button>
+        <a class="command-item" href="assets/Sridev_Bag_Resume.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span>Open resume</span><small>PDF</small></a>
+      </div>
+      <div class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to select</span></div>
+    </div>
   </div>
 
   <main>
@@ -105,8 +138,7 @@
             <span class="typed-cursor">|</span>
           </div>
           <p class="hero-desc">
-            BCA student at Sister Nivedita University, Kolkata — crafting web tools,
-            Android apps, and Chrome extensions that solve real problems.
+            I am a BCA student at Sister Nivedita University with a strong interest in software development and building practical technology solutions.
           </p>
           <div class="hero-cta">
             <a href="#projects" class="btn-primary">
@@ -148,25 +180,22 @@
             from Android apps and Chrome extensions to full-stack web projects.
           </p>
           <p>
-            Currently doing a paid <strong>work-from-home internship</strong> at
-            RT Network Solutions Pvt. Ltd. as an Image Data Annotation &amp;
-            Prompt Engineering Intern, while actively growing toward
-            <strong>Full Stack Development</strong>.
+            I am open to <strong>internship opportunities</strong>, entry-level software development roles &amp; opportunities to collaborate on meaningful projects.
           </p>
           <p>
             When I'm not coding, you'll find me involved in theater, hiking,
             gaming.
           </p>
           <div class="about-links">
-            <a href="https://github.com/Sridevbaag"        target="_blank" class="about-social"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/sridev-bag" target="_blank" class="about-social"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/Sridevbaag"        target="_blank" rel="noopener noreferrer" class="about-social"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sridev-bag" target="_blank" rel="noopener noreferrer" class="about-social"><i class="fab fa-linkedin"></i></a>
             <a href="mailto:sridevbaag2@gmail.com"           class="about-social"><i class="fas fa-envelope"></i></a>
           </div>
         </div>
 
         <div class="about-stats">
           <div class="stat-box">
-            <span class="stat-num">6</span>
+            <span class="stat-num">7</span>
             <span class="stat-label">Semesters<br>Completed</span>
           </div>
           <div class="stat-box">
@@ -239,7 +268,7 @@
             </div>
             <p class="tl-date"><i class="fas fa-calendar"></i> 2023 — 2027</p>
             <ul class="tl-points">
-              <li>Currently in Semester 6 — two semesters remaining</li>
+              <li>Currently in last semester </li>
               <li>Coursework: Java, Python, DBMS, Computer Networks, Android Development</li>
               <li>Built academic projects in Java, Kotlin, and Python</li>
             </ul>
@@ -353,14 +382,23 @@
         <h2>Things I've built</h2>
       </div>
 
+      <div class="project-toolbar">
+        <p>Selected work <span class="project-count">/ 03</span></p>
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All <span>03</span></button>
+          <button class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Extensions</button>
+          <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button class="filter-btn" data-filter="ai" aria-pressed="false">AI</button>
+        </div>
+      </div>
       <div class="projects-grid">
 
-        <div class="project-card featured">
+        <div class="project-card featured" data-category="web">
           <div class="card-glow"></div>
           <div class="card-top">
             <div class="card-icon"><i class="fab fa-chrome"></i></div>
             <div class="card-links">
-              <a href="https://github.com/Sridevbaag/WordEase-chrome-extension" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/Sridevbaag/WordEase-chrome-extension" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <div class="card-featured-tag">Featured</div>
@@ -371,12 +409,12 @@
           </div>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="mobile">
           <div class="card-glow"></div>
           <div class="card-top">
             <div class="card-icon"><i class="fas fa-gamepad"></i></div>
             <div class="card-links">
-              <a href="https://github.com/Sridevbaag/number-guessing-game" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/Sridevbaag/number-guessing-game" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <h3>Number Guessing Game</h3>
@@ -386,12 +424,12 @@
           </div>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="ai">
           <div class="card-glow"></div>
           <div class="card-top">
             <div class="card-icon"><i class="fa-brands fa-google"></i></div>
             <div class="card-links">
-              <a href="https://github.com/Sridevbaag" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/Sridevbaag" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
             </div>
             <div class="card-links">
               <a href="https://devtrack-ai-142577169979.us-west1.run.app/" 
@@ -433,14 +471,14 @@
                 <span class="ci-value">sridevbaag2@gmail.com</span>
               </div>
             </a>
-            <a href="https://github.com/Sridevbaag" target="_blank" class="contact-item">
+            <a href="https://github.com/Sridevbaag" target="_blank" rel="noopener noreferrer" class="contact-item">
               <div class="ci-icon"><i class="fab fa-github"></i></div>
               <div>
                 <span class="ci-label">GitHub</span>
                 <span class="ci-value">@Sridevbaag</span>
               </div>
             </a>
-            <a href="https://www.linkedin.com/in/sridev-bag" target="_blank" class="contact-item">
+            <a href="https://www.linkedin.com/in/sridev-bag" target="_blank" rel="noopener noreferrer" class="contact-item">
               <div class="ci-icon"><i class="fab fa-linkedin"></i></div>
               <div>
                 <span class="ci-label">LinkedIn</span>
@@ -480,15 +518,16 @@
   <footer>
     <div class="footer-inner">
       <span class="footer-logo">{sridev.bag}</span>
-      <span class="footer-copy">© 2025 Sridev Bag — Kolkata, India</span>
+      <span class="footer-copy">© 2026 Sridev Bag — Kolkata, India</span>
       <div class="footer-socials">
-        <a href="https://github.com/Sridevbaag" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/sridev-bag" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/Sridevbaag" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/sridev-bag" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
         <a href="mailto:sridevbaag2@gmail.com"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
   </footer>
 
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
   <script src="script.js"></script>
 </body>
 </html>
