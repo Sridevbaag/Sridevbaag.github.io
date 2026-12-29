@@ -258,3 +258,117 @@ const statsObserver = new IntersectionObserver(
 
 const aboutSection = document.getElementById('about');
 if (aboutSection) statsObserver.observe(aboutSection);
+
+
+// ── Command palette (Ctrl/Cmd + K) ───────────────────────────────
+(() => {
+  const overlay = document.getElementById('command-overlay');
+  const trigger = document.getElementById('quick-open');
+  const input = document.getElementById('command-input');
+  const list = document.getElementById('command-list');
+  if (!overlay || !trigger || !input || !list) return;
+
+  let previousFocus = null;
+  const getItems = () => [...list.querySelectorAll('.command-item')]
+    .filter(item => !item.hidden);
+
+  function openPalette() {
+    previousFocus = document.activeElement;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('palette-open');
+    input.value = '';
+    filterItems('');
+    window.setTimeout(() => input.focus(), 30);
+  }
+  function closePalette() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('palette-open');
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+  function filterItems(query) {
+    const q = query.trim().toLowerCase();
+    [...list.querySelectorAll('.command-item')].forEach(item => {
+      item.hidden = !item.textContent.toLowerCase().includes(q);
+      item.classList.remove('selected');
+    });
+    const first = getItems()[0];
+    if (first) first.classList.add('selected');
+  }
+  function selectItem(item) {
+    if (!item) return;
+    const target = item.dataset.target;
+    const action = item.dataset.action;
+    const href = item.getAttribute('href');
+    closePalette();
+    if (target) document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+    if (action === 'theme') document.getElementById('theme-toggle')?.click();
+    if (href) window.open(href, '_blank', 'noopener');
+  }
+
+  trigger.addEventListener('click', openPalette);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closePalette();
+  });
+  input.addEventListener('input', () => filterItems(input.value));
+  list.addEventListener('click', event => {
+    const item = event.target.closest('.command-item');
+    if (item) selectItem(item);
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      overlay.classList.contains('open') ? closePalette() : openPalette();
+    }
+    if (!overlay.classList.contains('open')) return;
+    if (event.key === 'Escape') closePalette();
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const items = getItems();
+      if (!items.length) return;
+      let index = items.findIndex(item => item.classList.contains('selected'));
+      index = (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items.forEach(item => item.classList.remove('selected'));
+      items[index].classList.add('selected');
+      items[index].scrollIntoView({ block: 'nearest' });
+    }
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      selectItem(getItems().find(item => item.classList.contains('selected')));
+    }
+  });
+})();
+
+// ── Project filters ──────────────────────────────────────────────
+(() => {
+  const filters = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-card[data-category]');
+  if (!filters.length || !cards.length) return;
+
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filters.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach(card => {
+        const visible = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('filtered-out', !visible);
+        card.setAttribute('aria-hidden', String(!visible));
+      });
+    });
+  });
+})();
+
+// ── Back to top ──────────────────────────────────────────────────
+(() => {
+  const button = document.getElementById('back-to-top');
+  if (!button) return;
+  const update = () => button.classList.toggle('visible', window.scrollY > 520);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
