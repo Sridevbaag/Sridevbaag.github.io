@@ -6,24 +6,24 @@
 // ── Preloader ────────────────────────────────────────────────────
 window.addEventListener('load', () => {
   const pre = document.getElementById('preloader');
-  setTimeout(() => pre.classList.add('hidden'), 600);
+  if (pre) setTimeout(() => pre.classList.add('hidden'), 600);
 });
 
 // ── EmailJS init ─────────────────────────────────────────────────
-emailjs.init('_EFUuHM3aoLfX2hL1');
+if (window.emailjs) emailjs.init('_EFUuHM3aoLfX2hL1');
 
 // ── Scroll Progress Bar ──────────────────────────────────────────
 const scrollBar = document.getElementById('scroll-progress');
 window.addEventListener('scroll', () => {
   const scrolled = window.scrollY;
   const total    = document.documentElement.scrollHeight - window.innerHeight;
-  scrollBar.style.width = `${(scrolled / total) * 100}%`;
+  if (scrollBar) scrollBar.style.width = `${total > 0 ? (scrolled / total) * 100 : 0}%`;
 }, { passive: true });
 
 // ── Header — shrink on scroll ────────────────────────────────────
 const header = document.getElementById('header');
 window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 40);
+  if (header) header.classList.toggle('scrolled', window.scrollY > 40);
 }, { passive: true });
 
 // ── Active nav link on scroll ────────────────────────────────────
@@ -50,16 +50,18 @@ const mobileClose= document.getElementById('mobile-close');
 const mobLinks   = document.querySelectorAll('.mob-link');
 
 function openMenu()  {
+  if (!mobileNav) return;
   mobileNav.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 function closeMenu() {
+  if (!mobileNav) return;
   mobileNav.classList.remove('open');
   document.body.style.overflow = '';
 }
 
-menuBtn.addEventListener('click', openMenu);
-mobileClose.addEventListener('click', closeMenu);
+menuBtn?.addEventListener('click', openMenu);
+mobileClose?.addEventListener('click', closeMenu);
 mobLinks.forEach((l) => l.addEventListener('click', closeMenu));
 
 // ── Theme Toggle ─────────────────────────────────────────────────
@@ -67,12 +69,12 @@ const themeBtn = document.getElementById('theme-toggle');
 const body     = document.body;
 
 // Restore saved preference
-if (localStorage.getItem('theme') === 'light') {
+if (themeBtn && localStorage.getItem('theme') === 'light') {
   body.classList.add('light');
   themeBtn.querySelector('i').className = 'fas fa-moon';
 }
 
-themeBtn.addEventListener('click', () => {
+themeBtn?.addEventListener('click', () => {
   body.classList.toggle('light');
   const isDark = !body.classList.contains('light');
   const icon   = themeBtn.querySelector('i');
@@ -140,15 +142,19 @@ let mx = 0, my = 0, fx = 0, fy = 0;
 
 document.addEventListener('mousemove', (e) => {
   mx = e.clientX; my = e.clientY;
-  cursor.style.left = `${mx}px`;
-  cursor.style.top  = `${my}px`;
+  if (cursor) {
+    cursor.style.left = `${mx}px`;
+    cursor.style.top  = `${my}px`;
+  }
 });
 
 function animateFollower() {
   fx += (mx - fx) * 0.12;
   fy += (my - fy) * 0.12;
-  cursorFollower.style.left = `${fx}px`;
-  cursorFollower.style.top  = `${fy}px`;
+  if (cursorFollower) {
+    cursorFollower.style.left = `${fx}px`;
+    cursorFollower.style.top  = `${fy}px`;
+  }
   requestAnimationFrame(animateFollower);
 }
 animateFollower();
@@ -156,10 +162,12 @@ animateFollower();
 // Scale cursor on interactive elements
 document.querySelectorAll('a, button, .project-card, .contact-item').forEach((el) => {
   el.addEventListener('mouseenter', () => {
+    if (!cursorFollower) return;
     cursorFollower.style.transform = 'translate(-50%,-50%) scale(1.8)';
     cursorFollower.style.borderColor = 'rgba(240,165,0,0.7)';
   });
   el.addEventListener('mouseleave', () => {
+    if (!cursorFollower) return;
     cursorFollower.style.transform = 'translate(-50%,-50%) scale(1)';
     cursorFollower.style.borderColor = 'rgba(240,165,0,0.4)';
   });
@@ -171,7 +179,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const target = document.querySelector(anchor.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    const offset = header.offsetHeight + 16;
+    const offset = (header?.offsetHeight || 0) + 16;
     window.scrollTo({
       top: target.offsetTop - offset,
       behavior: 'smooth',
@@ -187,7 +195,12 @@ const submitBtn  = form?.querySelector('.form-submit');
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
 
+  if (!submitBtn || !statusEl || !window.emailjs) {
+    if (statusEl) { statusEl.textContent = 'Contact form is temporarily unavailable. Please email me directly.'; statusEl.className = 'error'; }
+    return;
+  }
   const btnText = submitBtn.querySelector('.btn-text');
+  if (!btnText) return;
   const origText = btnText.textContent;
 
   // Loading state
